@@ -2,6 +2,7 @@ import streamlit as st
 import numpy as np
 
 from utils.model_io import load_model
+from utils.tree_plot import visualize_tree
 
 
 # ------------------------
@@ -12,6 +13,9 @@ model = load_model(
     "saved_models/decision_tree.pkl"
 )
 
+graph = visualize_tree(model.root)
+
+st.graphviz_chart(graph.source)
 
 st.title("Decision Tree Classifier")
 
@@ -69,3 +73,5 @@ if st.button("Predict"):
     st.success(
         f"Prediction : {class_names[prediction[0]]}"
     )
+    
+  
